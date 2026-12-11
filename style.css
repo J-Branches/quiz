@@ -1,0 +1,576 @@
+body{
+    background-color: #c3eafa;
+    background-color: #8B004B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.navbar {
+    top : 0;
+    left : 0;
+    position: fixed;
+    width: 100%;
+    background-color: #4B0082;
+    color: rgb(249, 218, 255);
+    text-align: center;
+    padding: 0px 10px;
+    z-index: 999; 
+}
+.navbar a.active button {
+    background-color:#8B004B;
+    color:rgb(249, 218, 255);
+    font-weight: bold;
+}
+
+
+.navbar button {
+    background-color: #4B0082;
+    color: rgb(249, 218, 255);
+    padding: 20px 5%;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.navbar button:hover {
+    color: rgb(249, 218, 255);
+    background-color: rgba(103, 134, 173, 0.363);
+}
+
+.askName{
+    position: fixed;
+    background-color: #7c0a63;
+    top: 50%; /* Move it to the center vertically */
+    left: 50%; /* Move it to the center horizontally */
+    width: 50%;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 2px 2px #4b043b77; 
+    display: none;  /* HIDE DIV COMMAND */
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+.askName h1{
+    margin-top: 8%;
+    margin-bottom: 8%;
+    margin-left: 15%;
+    margin-right: 15%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    color: rgb(243, 208, 248);
+}
+
+.askName h2{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: rgb(7, 20, 43);
+    margin-bottom: 8%;
+}
+
+.askName button{
+    
+    background-color: rgb(255, 255, 255);
+    color: rgb(7, 20, 43);
+    padding: 15px 30px;
+    cursor: pointer;
+    border: 1px solid #05232e81; 
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 5%;
+    border-radius: 5px;
+    font-weight: bold;
+    
+}
+
+.askName button:hover {
+    color: rgb(7, 20, 43);
+    background-color: #ffcc00
+}
+
+.askName input[type="text"] {
+    width: 50%; 
+    padding: 10px; 
+    font-size: 16px; 
+    border: 1px solid #05232e56; 
+    border-radius: 5px; 
+    outline: none;
+}
+
+#errorMessage {
+    color: red; /* Change text color */
+    font-weight: bold; /* Make it bold */
+    font-size: 20px; /* Adjust font size */
+    margin-top: 5px; /* Add some spacing */
+}
+
+.main{
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(247, 192, 252);
+    margin: 10% 10%;
+    text-align: center;   
+    display: none;  /* HIDE DIV COMMAND */
+
+}
+
+.main h1 {
+    display: inline-flex;  /* Allows elements to stay in a single line */
+    align-items: center;   /* Aligns the text and button vertically */
+    gap: 10px;  /* Space between name and button */
+    justify-content: center; /* Centers everything horizontally */
+}
+
+
+.main h2{
+    text-align: left;
+}
+
+.main button{
+    background-color: rgb(252, 210, 248);
+    color: rgb(46, 7, 58);
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid rgb(46, 7, 58);
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 5%;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.main button:hover{
+    color:  rgb(247, 184, 240);
+    background-color: rgb(46, 7, 58);
+    border-radius: 1px;
+}
+
+#name{
+    text-transform: uppercase;
+}
+
+#renameBtn {
+    width: 40px; /* Set width */
+    height: 40px; /* Set height */
+    border-radius: 50%; /* Makes it a circle */
+    border: none; /* Remove border */
+    background-color:#8B004B;
+    cursor: pointer;
+    font-size: 18px; /* Adjust icon size */
+    transition: background-color 0.3s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0; /* Remove any margins that might push it up */
+    padding: 5px;
+    
+}
+
+#renameBtn:hover {
+    background-color:#af236e;
+}
+
+/* Overlay to block background clicks */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5); /* Dim background */
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    pointer-events: all; /* Prevent interaction with background */
+}
+
+/* Show overlay when active */
+.overlay.active {
+    display: block;
+}
+
+.overlay.active ~ .navbar button {
+    pointer-events: none;
+    opacity: 0.5; 
+}
+
+
+
+/* Quiz Container - Centered */
+.quiz-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Keeps text left-aligned */
+    justify-content: center;
+
+    width: 50%;
+    background-color: #460025;
+    color: #fff; /* White text for better contrast */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+/* Question Text */
+.quiz-container p {
+    width: 100%;
+    text-align: left;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Question Slide */
+.question-slide {
+    display: none;
+    width: 100%;
+    position: relative; /* Ensures buttons are positioned relative to this */
+    padding-bottom: 60px; /* Creates space for the buttons */
+    flex-grow: 1; /* Takes all available space inside the container */
+}
+
+/* Active Question Slide */
+.question-slide.active {
+    display: block;
+}
+
+/* Labels (Answers) */
+.question-slide label {
+    width: 100%;
+    display: block;
+    text-align: left;
+    font-size: 18px;
+}
+
+.question-slide label:hover {
+    border-radius: 1px;
+    color: #ffaa00;
+}
+
+/* Button Container - Positioned at the Bottom */
+.button-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Pushes buttons to opposite sides */
+    padding: 10px;
+}
+
+/* Button Styling */
+.prev-btn, .next-btn {
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #f3cfe5; /* Yellow */
+    color: #4c0082; /* Dark purple */
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+/* Previous Button (Bottom Left) */
+.prev-btn {
+    background-color:  #f3cfe5; 
+    color: #000;
+}
+
+/* Next Button (Bottom Right) */
+.next-btn {
+    margin-right: 15px;
+    background-color:  #f3cfe5; 
+    color: #000;
+}
+
+/* Hover Effects */
+.prev-btn:hover, .next-btn:hover {
+    background-color: #ffaa00;
+    border-radius: 1px;
+}
+
+#quizForm {
+    width: 100%;
+}
+
+/* Score Container - Centered and Styled */
+.score-container {
+    margin: auto;
+    margin-top: 10%;
+    background-color: rgba(76, 0, 130, 0.7); /* Transparent purple */
+    width: 50%;
+    padding: 40px; /* Adds spacing inside */
+    text-align: center;
+    font-size: 22px;
+    color: #ffffff; /* White text for contrast */
+    border-radius: 15px; /* Smooth rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+/* Greeting (Hello, User!) */
+.score-container h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Score Text */
+#scoreDisplay {
+    text-transform: uppercase;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Retry Button */
+#restartQuiz,#highscores  {
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #f3cfe5; /* Yellow */
+    color: #4c0082; /* Dark purple */
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+/* Button Hover Effect */
+#restartQuiz:hover,#highscores:hover {
+    background-color: #ffaa00;
+    border-radius: 1px;
+}
+
+#newStudent{
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5f365f1; /* Yellow */
+    color: #4c0082; /* Dark purple */
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+#newStudent:hover{
+    background-color: #4c0082;
+    color: #ffaa00;
+    border: #000;
+    border-radius: 1px;
+}
+
+
+
+
+
+
+
+
+/* Hide default radio button */
+input[type="radio"] {
+    display: none; /* Hide default radio */
+}
+
+/* Custom radio button container */
+label {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s ease-in-out;
+    color: #fff; /* White text */
+    width: 100%;
+    padding: 10px;
+}
+
+/* Custom radio button circle */
+label::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #ffcc00; /* Yellow border */
+    display: inline-block;
+    margin-right: 10px;
+    transition: background 0.3s ease-in-out, border 0.3s ease-in-out;
+}
+
+/* ✅ Fix: Use `label:has(input:checked)` for proper selection */
+label:has(input[type="radio"]:checked) {
+    background-color: #ffcc00; /* Yellow when selected */
+    color: #820000; /* Dark red text */
+}
+
+/* ✅ Fix: Use `label:has(input:checked)::before` */
+label:has(input[type="radio"]:checked)::before {
+    background-color:  #e0b60b;  /* Pinkish red */
+    border: 2px solid #4c0082; /* Green */
+}
+
+
+
+
+
+.highscore-container {
+    display: none; /* Initially hidden */
+    background-color: #4B0082;
+    width: 50%;
+    margin: auto;
+    padding: 20px;
+    color: #edcfff;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.highscore-container ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 95%;
+}
+
+.highscore-container li {
+    display: flex; /* Enables flexbox */
+    justify-content: space-between; /* Pushes name left and score right */
+    align-items: center; /* Ensures vertical alignment */
+    font-size: 18px;
+    padding: 5px 15px;
+    border-bottom: 1px solid #fff;
+    width: 100%;
+    overflow: hidden; /* Prevents text overflow */
+    text-align: left;
+}   
+
+.highscore-container li span {
+    display: inline-block;
+    
+}
+
+.highscore-container li .name {
+    flex-grow: 1; /* Allows name to take available space */
+    text-align: left; /* Ensures name stays on the left */
+    white-space: nowrap; /* Prevents text wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Adds "..." if text is too long */
+}
+
+.highscore-container li .score {
+    min-width: 60px; /* Ensures score section has a fixed width */
+    text-align: right; /* Keeps score fully right-aligned */
+    font-weight: bold;
+    margin-left: auto; /* Pushes score to the right */
+}
+
+#clearHighscores {
+    margin-top: 10px;
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color:  #e2b500; 
+    color: #4c0082;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+#clearHighscores:hover {
+    background-color:  #b90101; 
+    color: white;
+    border-radius: 3px;
+}
+
+.highscore-container li {
+    text-transform: uppercase; /* Ensures highscore names are uppercase */
+}
+
+
+
+
+
+.about-container {
+    width: 80%;
+    margin: 100px auto;
+    text-align: center;
+    color: #ffffff;
+    background-color: rgba(76, 0, 130, 0.7); /* Transparent purple */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    
+}
+
+.about-container h1, .about-container h2 {
+    color: #ffcc00;
+}
+
+.about-container p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.team-members {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Space between members */
+    flex-wrap: wrap; /* Makes it responsive */
+}
+
+
+.member {
+    background: rgba(76, 0, 130, 0.8); /* Dark Purple */
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    width: 400px;
+    text-align: center;
+}
+
+.member h3 {
+    color: #ffcc00;
+}
+
+.contact-info {
+    margin-top: 15px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.contact-info a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+.intro a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.intro a:hover {
+    text-decoration: underline;
+}

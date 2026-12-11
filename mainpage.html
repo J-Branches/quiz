@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body onload="displayOverlay()">
+
+        <div class = "navbar">
+            <a href="mainpage.html"><button>Home</button></a>
+            <a href="quiz.html"><button>Quiz</button></a>
+            <a href="scores.html"><button>Scores</button></a>
+            <a href="about.html"><button>About Us</button></a>
+        </div>
+        <!-------------------------------------------->
+
+        <div class = "overlay" id = "overlay"></div>
+
+        <!-------------------------------------------->
+
+        <div class="askName" id="askNameContainer">
+                <h1>Enter Your Name to Continue</h1>
+                <h2><input type="text" id="nameInput" placeholder="Enter Name..." required onkeydown="checkEnter(event)"></h2>
+                <h2 id="errorMessage" class="error"></h2> <!-- Error message will show here -->
+                <button onclick="storeName()">Enter</button>
+        </div>
+        
+        <!-------------------------------------------->
+
+        <div class = "main" id="main">
+            <h1>Welcome! <span id = "name"></span>
+                <button id="renameBtn" onclick="callaskName()">✏️</button>
+            </h1>
+            <h2>Welcome to the ultimate technology quiz!<br><br>
+                This challenge will put your knowledge of the digital world to the test, 
+                covering everything from groundbreaking inventions to the latest advancements in 
+                software, hardware, and cybersecurity. Whether you're a tech enthusiast, a coding wizard, 
+                or just someone curious about the ever-evolving world of technology, this quiz is for you.<br><br>
+                Get ready to dive into the fascinating realm of innovation, gadgets, and game-changing discoveries.<br>
+                Do you have what it takes to prove your tech expertise? Let’s find out!<br><br>
+                Select one of the four answer choices for each question, 
+                then click the "Next" button to proceed to the next question.<br><br>
+                Good luck! 🍀<br>
+            </h2><br>
+            <br>
+
+            <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+            <button class="exit-btn" onclick="exitQuiz()">Exit</button>
+            <button class="about-btn" onclick="location.href='about.html'">About Us!</button>
+        </div>
+        
+
+        <script src="script.js"></script>
+
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <div class = "navbar">
+            <a href="mainpage.html"><button>Home</button></a>
+            <a href="quiz.html"><button>Quiz</button></a>
+            <a href="scores.html"><button>Scores</button></a>
+            <a href="about.html"><button>About Us</button></a>
+        </div>
+        
+        <div class="score-container">
+            <p id="scoreDisplay">Loading...</p>
+            <button id="restartQuiz">Retry Quiz</button>
+            <button id="highscores" onclick="viewHighscores()">View Highscores</button>
+            <button id="newStudent" onclick="exitQuiz()">New Student</button>
+        </div>
+
+        <div class="highscore-container">
+            <h1>HIGHSCORES:</h1>
+            <ol id="highscoreList"></ol>
+            <button id="clearHighscores" onclick="clearHighscores()">Clear Highscores</button> <!-- New Button Here -->
+        </div>
+
+        <script src="script.js"></script>
+        
+    </body>
+</html>
